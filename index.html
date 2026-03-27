@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Mines - Stake Style</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <h1>💣 MINES</h1>
+
+  <div class="stats">
+    <div>💰 Saldo: <b id="saldo">1000</b></div>
+    <div>📈 Multiplicador: <b id="multi">1.00x</b></div>
+  </div>
+</div>
+
+<div class="credito">Criado por @biel.rlqq_</div>
+
+<div class="panel">
+  <input type="number" id="bet" value="100" min="1">
+  <input type="number" id="bombs" value="3" min="1" max="24">
+
+  <button onclick="startGame()">JOGAR</button>
+  <button id="cashBtn" onclick="cashout()">SACAR</button>
+</div>
+
+<div id="grid"></div>
+
+<script src="script.js" defer></script>
+<div id="popupWin" class="popup">
+  <div class="popup-box">
+    <h2>💰 SAQUE REALIZADO</h2>
+    <p id="popupValor">+0</p>
+  </div>
+</div>
+</body>
+</html>

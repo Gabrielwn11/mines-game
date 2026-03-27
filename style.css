@@ -1,0 +1,204 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: radial-gradient(circle at top, #020617, #000);
+  color: white;
+}
+
+/* topo */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #020617;
+  border-bottom: 1px solid #111;
+}
+.credito {
+  position: absolute;
+  top: 90px;
+  right: 22px;
+  font-size: 17px;
+  color: #22c55e;
+  opacity: 0.8;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+h1 {
+  color: #22c55e;
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+}
+
+/* painel */
+.panel {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px;
+}
+
+input {
+  padding: 10px;
+  width: 90px;
+  border-radius: 6px;
+  border: none;
+  background: #1e293b;
+  color: white;
+}
+
+/* botões */
+button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #22c55e, #16a34a);
+  color: white;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #22c55e;
+}
+
+#cashBtn {
+  background: linear-gradient(45deg, #facc15, #eab308);
+}
+
+#cashBtn:hover {
+  box-shadow: 0 0 15px #facc15;
+}
+
+/* grid */
+#grid {
+  display: grid;
+  grid-template-columns: repeat(5, 100px);
+  gap: 12px;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* células */
+.cell {
+  width: 100px;
+  height: 100px;
+  background: #0f172a;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  cursor: pointer;
+  transition: 0.2s;
+
+  user-select: none;      /* 🔥 remove seleção */
+  -webkit-user-select: none;
+}
+
+.cell:hover {
+  transform: scale(1.05);
+  background: #1e293b;
+}
+
+/* diamante */
+.revealed {
+  background: #0ea5e9;
+  box-shadow: 0 0 20px #0ea5e9;
+}
+
+/* bomba */
+.bomb {
+  background: #ef4444;
+  box-shadow: 0 0 25px red;
+}
+
+/* fundo animado */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(34,197,94,0.05), transparent);
+  animation: bgMove 12s linear infinite;
+  z-index: -1;
+}
+
+@keyframes bgMove {
+  0% { transform: translate(-20%, -20%); }
+  100% { transform: translate(0%, 0%); }
+}
+/* popup fundo */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+/* quando ativo */
+.popup.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* caixa */
+.popup-box {
+  background: #020617;
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  border: 2px solid #22c55e;
+  box-shadow: 0 0 30px #22c55e;
+  animation: popupAnim 0.4s ease;
+}
+
+.popup-box h2 {
+  color: #22c55e;
+}
+
+#popupValor {
+  font-size: 28px;
+  margin-top: 10px;
+  color: #4ade80;
+}
+
+/* animação */
+@keyframes popupAnim {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* confete */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #22c55e;
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
